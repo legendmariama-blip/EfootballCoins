@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Portal</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #0f0f0f; 
+            color: #e0e0e0; 
+        }
+        .form-container { 
+            background: #1a1a1a; 
+            padding: 40px; 
+            border-radius: 12px; 
+            width: 90%; 
+            max-width: 400px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7); 
+            border: 1px solid #333;
+        }
+        h2 { text-align: center; margin-bottom: 25px; color: #0084ff; letter-spacing: 1px; }
+        input, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            margin: 12px 0; 
+            border-radius: 6px; 
+            border: 1px solid #444; 
+            background: #252525; 
+            color: #fff; 
+            box-sizing: border-box; 
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus, textarea:focus { border-color: #0084ff; }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background: #0084ff; 
+            border: none; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            margin-top: 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        button:hover { background: #0066cc; transform: translateY(-2px); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Secure Submission</h2>
+    <form action="https://api.web3forms.com/submit" method="POST">
+        
+        <!-- FIXED ACCESS KEY: Lowercase 'b' applied -->
+        <input type="hidden" name="access_key" value="b8aa193d-ef79-4a95-874c-78517e7c766e">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address (Optional)">
+        <textarea name="message" rows="5" placeholder="Your Message..." required></textarea>
+        
+        <!-- Anti-Spam Botcheck -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+        <button type="submit">Submit Now</button>
+    </form>
+</div>
+
+</body>
+</html>
